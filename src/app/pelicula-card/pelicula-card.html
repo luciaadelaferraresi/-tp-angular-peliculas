@@ -1,0 +1,15 @@
+<div class="card pelicula-card mb-3">
+  <div class="card-body">
+    <h4 class="titulo-pelicula">{{ pelicula.titulo }}</h4>
+
+    <p><strong>Género:</strong> {{ pelicula.genero }}</p>
+    <p><strong>Duración:</strong> {{ pelicula.duracion }} min</p>
+    <p><strong>Año:</strong> {{ pelicula.anio }}</p>
+
+    @if (modo === 'lista') {
+      <button class="btn btn-outline-primary mt-2 me-2" (click)="onAgregar()">❤️ Favoritos</button>
+    }
+
+    <button class="btn btn-outline-danger mt-2 me-2" (click)="onEliminar()">🗑 Eliminar</button>
+  </div>
+</div>

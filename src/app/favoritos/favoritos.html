@@ -1,0 +1,18 @@
+<div class="container py-4">
+  <h2 class="display-6 fw-bold mb-4 mt-3">Mis Favoritos ❤️</h2>
+
+  @if (favoritos$ | async; as favoritos) {
+    @if (favoritos.length > 0) {
+      <div class="row g-4">
+        @for (peli of favoritos; track peli.id) {
+          <div class="col-md-3">
+            <app-pelicula-card [pelicula]="peli" modo="favoritos" (eliminar)="eliminar($event)">
+            </app-pelicula-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="mensaje-vacio">No hay favoritos aún.</p>
+    }
+  }
+</div>

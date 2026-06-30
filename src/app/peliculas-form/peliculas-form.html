@@ -1,0 +1,41 @@
+<div class="container py-4">
+  <h2>Agregar película</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <input class="form-control mb-2" formControlName="titulo" placeholder="Título" />
+
+    @if (form.controls.titulo.invalid && form.controls.titulo.touched) {
+      <small class="text-danger"> El título es obligatorio. </small>
+    }
+
+    <input class="form-control mb-2" formControlName="genero" placeholder="Género" />
+
+    @if (form.controls.genero.invalid && form.controls.genero.touched) {
+      <small class="text-danger"> El género es obligatorio. </small>
+    }
+
+    <input
+      class="form-control mb-2"
+      type="number"
+      formControlName="duracion"
+      placeholder="Duración"
+    />
+
+    @if (form.controls.duracion.invalid && form.controls.duracion.touched) {
+      <small class="text-danger"> La duración debe ser mayor a 0 minutos. </small>
+    }
+
+    <input class="form-control mb-2" type="number" formControlName="anio" placeholder="Año" />
+
+    @if (form.controls.anio.invalid && form.controls.anio.touched) {
+      <small class="text-danger"> Ingresá un año válido. </small>
+    }
+
+    <button class="btn btn-success w-100" type="submit">Agregar</button>
+  </form>
+  @if (mensaje) {
+    <div class="mensaje-exito">
+      {{ mensaje }}
+    </div>
+  }
+</div>
