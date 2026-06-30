@@ -13,7 +13,7 @@ API y administrar una lista de favoritos de forma local.
 - Formulario reactivo con validaciones
 - Comunicación entre componentes utilizando @Input y @Output
 
-## Datos del estudiante
+## Datos
 
 - Nombre y Apellido: Lucia Adela Ferraresi
 
